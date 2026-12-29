@@ -238,6 +238,8 @@ function clockCheck() {
 // بعد تطابق وقت الجهاز مع الوقت الحقيقي (nettime): يُعتمد الوقت الحالي ويُلغى أي إنذار سابق للساعة
 function clockTrust() { startWall = Date.now() / 1000; startMono = performance.now() / 1000; cgWrite(startWall, false); }
 function activate(key, inv) {
+  // الرمز المقروء من QR الهاتف أو ملفه يأتي بصيغة «الرمز|اسم الجهة»؛ الاسم للعرض فقط والتوقيع على رقم الوصل
+  if (typeof key === 'string' && key.includes('|')) { const i = key.indexOf('|'); inv = { ...inv, org: key.slice(i + 1) }; key = key.slice(0, i); }
   const r = /^\s*PAYLK3/i.test(String(key || '')) ? verifyKey3(key, inv) : verifyKey(key);
   if (r.error) return { ok: false, error: r.error, group: r.group };
   metaWrite('activation', r.key);
