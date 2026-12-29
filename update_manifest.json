@@ -1,7 +1,7 @@
 {
- "version": "5.5.34",
- "notes": "التفعيل بالوصل بزر واحد: تفعيل مباشر، وإن لم يوجد إنترنت يظهر رمز QR ويُفعَّل الجهاز المتصل تلقائياً بعد تسجيله من الهاتف.",
- "generated_at": "2026-12-29T22:51:05.083Z",
+ "version": "5.5.35",
+ "notes": "بعد التفعيل بالوصل تُسجَّل الجهة المرخّص لها باسم البلدية أو الدائرة بدل رقم الوصل.",
+ "generated_at": "2026-12-29T23:43:23.476Z",
  "files": {
   "dist/assets/Activation-XxVDd86i.js": {
    "sha256": "00ce231f0f9570965df199564613ece3007ba632e10b65ff9ee61a11c73afe94",
@@ -676,8 +676,8 @@
    "size": 6407
   },
   "electron/db/license.js": {
-   "sha256": "1afdf91a791eaf17e1c568c907805f2dca57e14586890503fcb8f36c36af09a9",
-   "size": 18256
+   "sha256": "06cb1323cdc0abdf890db9e2e425ca1f56e55e6f8a924f7bc99484a4dd2206f3",
+   "size": 18323
   },
   "electron/db/marriage.js": {
    "sha256": "a8883aa79eea240f6547db0a2a76bb7a550834e2798d95b573fa68fb4de9e63f",
@@ -808,7 +808,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "b1dc00f014dab3e77c882223e410359a078a1c41385a2c321cd101bcfed5b85b",
+   "sha256": "a4e0e405f324d06afc3fb4a1e0245b79a8410c004de6ba579e4db541b9f08c8b",
    "size": 1149
   }
  }

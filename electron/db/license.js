@@ -178,7 +178,7 @@ function verifyKey3(keyStr, inv) {
   const machine = machineGuid(), exp = ed === 0xFFFF ? 'L' : new Date((EPOCH + ed) * 864e5).toISOString().slice(0, 10);
   const msg = `PAYLK3|${n}|${d}|${machine}|${term}|${exp}`;
   if (!crypto.verify(null, Buffer.from(msg, 'utf8'), PUB3, raw.subarray(3))) return { error: 'bad_signature3' };
-  return { key: { v: 1, org: 'وصل رقم ' + n, term, expires: exp === 'L' ? null : exp, machine, hw: hwHashes(), invoice: { n, d } } };
+  return { key: { v: 1, org: String((inv && inv.org) || '').trim().slice(0, 120) || 'وصل رقم ' + n, term, expires: exp === 'L' ? null : exp, machine, hw: hwHashes(), invoice: { n, d } } };
 }
 
 function stateRaw() {
@@ -267,7 +267,7 @@ async function activateOnline(inv) {
     j = await r.json();
   } catch (_) { return { ok: false, error: 'offline' }; }
   if (!j.ok) return { ok: false, error: j.error || 'bad' };
-  return activate(j.code, { n, d });
+  return activate(j.code, { n, d, org: j.org });
 }
 module.exports = {
   invoiceUrl, activateOnline, init(dir) { dataDir = dir; }, deviceInfo, loadHw, state, fresh: () => { lsCache = null; return state(); }, clockCheck, clockTrust, activate, machineGuid, TERMS,
