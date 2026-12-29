@@ -193,8 +193,8 @@ function stateRaw() {
     try {
       if (rec.machine && (rec.machine !== machineGuid() || !rec.hw) && hwFingerprint()) { rec = { ...rec, machine: machineGuid(), hw: hwHashes() }; metaWrite('activation', rec); }
     } catch (_) {}
-    if (kind === 'lifetime' || !expires) return { ok: true, mode: 'licensed', kind, org, expires: null, ...base };
-    if (daysBetween(today(), expires) >= 0) return { ok: true, mode: 'licensed', kind, org, expires, ...base };
+    if (kind === 'lifetime' || !expires) return { ok: true, mode: 'licensed', kind, org, expires: null, invoice: rec.invoice || null, ...base };
+    if (daysBetween(today(), expires) >= 0) return { ok: true, mode: 'licensed', kind, org, expires, invoice: rec.invoice || null, ...base };
     return { ok: false, mode: 'expired', kind, org, expires, ...base };
   }
   if (meta('revoked')) return { ok: false, mode: 'trial_expired', kind: 'trial', org: null, expires: null, revoked: true, trial_days_used: used, trial_remaining: 0 };
