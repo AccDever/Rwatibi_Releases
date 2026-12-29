@@ -6,6 +6,8 @@ const path = require('path');
 const { execFile } = require('child_process');
 const S = require('./store');
 
+// عنوان خادم التفعيل (Cloudflare Worker). يُعبَّأ بعد نشر الخادم؛ وهو فارغ ما دام التفعيل بالوصل غير مفعّل.
+const ACT_URL = 'https://rawatibi-activation.anas-wej.workers.dev';
 const SECRET = 'payroll-sa-2026-anas-albakri-0e3f8a';
 const TERMS = { trial: 30, '1m': 31, '3m': 93, '6m': 186, '1y': 366, lifetime: null };
 const CLOCK_TOL = 600;
@@ -148,6 +150,37 @@ function verifyKey(keyStr) {
   return { key: rec };
 }
 
+// ---------- تفعيل بوصل الشراء (توقيع Ed25519: المفتاح الخاص في خادم المكتب فقط) ----------
+const PUB3 = crypto.createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: 'CVsKX69cHt3R4FFAmjiWQxa0ZqnYWucPHYtf8EMrN1M' }, format: 'jwk' });
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', TERM_IDX = ['1m', '3m', '6m', '1y', 'lifetime'], EPOCH = Date.UTC(2020, 0, 1) / 864e5;
+const digitsEn = s => String(s || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+const normNo = s => digitsEn(s).toUpperCase().replace(/[^A-Z0-9\u0621-\u064A-]/g, '').slice(0, 40);   // مطابق لخادم التفعيل
+function dec32(s) {
+  let bits = 0, v = 0; const out = [];
+  for (const c of s) { v = (v << 5) | B32.indexOf(c); bits += 5; if (bits >= 8) { out.push((v >>> (bits - 8)) & 255); bits -= 8; } v &= (1 << bits) - 1; }
+  return Buffer.from(out);
+}
+// يرجع { key } أو { error, group } حيث group رقم المجموعة الخاطئة عند الكتابة اليدوية
+function verifyKey3(keyStr, inv) {
+  let s = String(keyStr || '').toUpperCase().replace(/[\s]/g, '').replace(/^PAYLK3-?/, '').replace(/-/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  if (!s || s.length % 5 || /[^0-9A-HJKMNP-TV-Z]/.test(s)) return { error: 'invalid_encoding' };
+  let data = '';
+  for (let i = 0; i < s.length; i += 5) {
+    const g = s.slice(i, i + 4); if (g.split('').reduce((a, c, j) => a + B32.indexOf(c) * (j + 1), 0) % 32 !== B32.indexOf(s[i + 4])) return { error: 'bad_group', group: i / 5 + 1 };
+    data += g;
+  }
+  const raw = dec32(data).subarray(0, 67);
+  if (raw.length < 67) return { error: 'invalid_encoding' };
+  const term = TERM_IDX[raw[0]], ed = (raw[1] << 8) | raw[2];
+  if (!term) return { error: 'invalid_payload' };
+  const n = normNo(inv && inv.n), d = String((inv && inv.d) || '');
+  if (!n || !d) return { error: 'missing_invoice' };
+  const machine = machineGuid(), exp = ed === 0xFFFF ? 'L' : new Date((EPOCH + ed) * 864e5).toISOString().slice(0, 10);
+  const msg = `PAYLK3|${n}|${d}|${machine}|${term}|${exp}`;
+  if (!crypto.verify(null, Buffer.from(msg, 'utf8'), PUB3, raw.subarray(3))) return { error: 'bad_signature3' };
+  return { key: { v: 1, org: 'وصل رقم ' + n, term, expires: exp === 'L' ? null : exp, machine, hw: hwHashes(), invoice: { n, d } } };
+}
+
 function stateRaw() {
   const ts = trialStart(), used = Math.max(0, daysBetween(ts, today())), left = Math.max(0, TERMS.trial - used);
   const base = { trial_days_used: used, trial_remaining: left };
@@ -204,9 +237,9 @@ function clockCheck() {
 
 // بعد تطابق وقت الجهاز مع الوقت الحقيقي (nettime): يُعتمد الوقت الحالي ويُلغى أي إنذار سابق للساعة
 function clockTrust() { startWall = Date.now() / 1000; startMono = performance.now() / 1000; cgWrite(startWall, false); }
-function activate(key) {
-  const r = verifyKey(key);
-  if (r.error) return { ok: false, error: r.error };
+function activate(key, inv) {
+  const r = /^\s*PAYLK3/i.test(String(key || '')) ? verifyKey3(key, inv) : verifyKey(key);
+  if (r.error) return { ok: false, error: r.error, group: r.group };
   metaWrite('activation', r.key);
   return { ok: true, license: state() };
 }
@@ -217,7 +250,26 @@ function deviceInfo() {
   const cpu = String((os.cpus()[0] || {}).model || '').replace(/\((R|TM)\)|\bCPU\b/g, '').replace(/\s+/g, ' ').trim();
   return { n: os.hostname(), u: user, s: (hw || {}).board || (hw || {}).uuid || (hw || {}).disk || '', p: [cpu, Math.round(os.totalmem() / 2 ** 30) + 'GB', os.type() + ' ' + os.release()].filter(Boolean).join(' | ') };
 }
+// رابط صفحة التفعيل على الهاتف (يحمل رقم الوصل وتاريخه ورمز الجهاز فتمتلئ الصفحة تلقائياً) ويطابق ما يتحقق منه الخادم
+function invoiceUrl(inv) {
+  const n = normNo(inv && inv.n), d = String((inv && inv.d) || '');
+  if (!ACT_URL) return { error: 'not_configured' };
+  if (!n || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return { error: 'bad_invoice' };
+  return { url: ACT_URL + '/a?' + new URLSearchParams({ n, d, m: machineGuid(), h: os.hostname() }).toString() };
+}
+async function activateOnline(inv) {
+  const n = normNo(inv && inv.n), d = String((inv && inv.d) || '');
+  if (!ACT_URL) return { ok: false, error: 'not_configured' };
+  if (!n || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return { ok: false, error: 'bad_invoice' };
+  let j;
+  try {
+    const r = await fetch(ACT_URL + '/api/activate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ n, d, m: machineGuid(), h: os.hostname() }), signal: AbortSignal.timeout(20000) });
+    j = await r.json();
+  } catch (_) { return { ok: false, error: 'offline' }; }
+  if (!j.ok) return { ok: false, error: j.error || 'bad' };
+  return activate(j.code, { n, d });
+}
 module.exports = {
-  init(dir) { dataDir = dir; }, deviceInfo, loadHw, state, fresh: () => { lsCache = null; return state(); }, clockCheck, clockTrust, activate, machineGuid, TERMS,
-  _internal: { verifyKey, metaDelete, metaWrite, SECRET, hmacHex },
+  invoiceUrl, activateOnline, init(dir) { dataDir = dir; }, deviceInfo, loadHw, state, fresh: () => { lsCache = null; return state(); }, clockCheck, clockTrust, activate, machineGuid, TERMS,
+  _internal: { verifyKey, verifyKey3, normNo, metaDelete, metaWrite, SECRET, hmacHex },
 };
