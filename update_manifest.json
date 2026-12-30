@@ -1,7 +1,7 @@
 {
- "version": "5.5.39",
- "notes": "نقل خادم التفعيل إلى rawatibi.com (رابط ورمز QR التفعيل يشيران إليه) مع بقاء الرموز القديمة صالحة",
- "generated_at": "2026-12-30T00:58:51.076Z",
+ "version": "5.5.40",
+ "notes": "5.5.40: إخفاء بيانات الزوجية والأولاد عند عدم تحديد الحالة الاجتماعية؛ حقول رقم الهوية الوطنية (الموظف، الزوجة، الأولاد)؛ عمود الهوية الوطنية في تقرير الرواتب (اختياري من الأعمدة)",
+ "generated_at": "2026-12-30T01:47:17.190Z",
  "files": {
   "dist/assets/Activation-C_J3xtRf.js": {
    "sha256": "4c86ac47654691e5d42914917bb3816d10d5042ca6319e51ad0191dc7bacb584",
@@ -516,8 +516,8 @@
    "size": 4744
   },
   "dist/legacy/js/views/employees.js": {
-   "sha256": "f53f4e704bf2799ae255e61b11449bf855424a687d631cfe1727c255d2004f93",
-   "size": 44082
+   "sha256": "c27496aa627d145ed7f6553c2a8a2ffafd753b51d5c16431094c11a1836491d7",
+   "size": 45360
   },
   "dist/legacy/js/views/encoding.js": {
    "sha256": "fce609f55720a6615ba1b650b2c9bb8c3ebc9735d2b8b0daa9cf711a58700a82",
@@ -640,8 +640,8 @@
    "size": 17054
   },
   "electron/db/domain.js": {
-   "sha256": "f100c2d315c3b052b3a79b08c04e6210929ab85445521b36c0d03cb303d011f0",
-   "size": 46042
+   "sha256": "4da6cf1f32fa12cf13a8f825af97642427126fa80bd3671408047324ba82f53b",
+   "size": 46480
   },
   "electron/db/entries.js": {
    "sha256": "31db7c0805f3dbc97654ae7160cf17221679d6bd9f5e5651959dbfe4ab698c66",
@@ -696,12 +696,12 @@
    "size": 62291
   },
   "electron/db/payreport.js": {
-   "sha256": "81a7860d87db713c757a24ae02bd81b7f31e2ed64fcf368bc38d0eb9831a1bea",
-   "size": 6244
+   "sha256": "887cf89c32ca10cdb34cd6253075774bf1e7b70fc94d15f0aec817a54f63e3e8",
+   "size": 6445
   },
   "electron/db/payreport_core.js": {
-   "sha256": "aab883743acc6e2856ffd50ddd1c4f7c46a73f21e4098b2c5d81988b95fe1490",
-   "size": 43227
+   "sha256": "23d0f626016fa0bac9b4b24035f9c81bad583f4f10f3d7a7acd0193a16a00266",
+   "size": 43310
   },
   "electron/db/payroll.js": {
    "sha256": "9835bf1400600236a775938436bf15751654c7959a076534944e5aac54076bdf",
@@ -808,7 +808,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "bef296c116096ffc8d0bfaf307ef869e25b4e20c13188cc224a9e05d34752959",
+   "sha256": "66e9962ee9995566ca6f400978a78d3a5f88aa9d29a821187c0ece2895b5c9f2",
    "size": 1171
   }
  }

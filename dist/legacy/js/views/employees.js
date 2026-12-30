@@ -90,7 +90,7 @@ R.views.employees = {
       const kidRow = c => `<div class="kid"><input class="k-n" placeholder="الاسم" value="${E(c.name)}"><select class="k-g">${opt(['ذكر', 'أنثى'], c.gender || 'ذكر')}</select>
         <input type="date" class="k-b" value="${E(c.birth_date)}" title="تاريخ الميلاد"><select class="k-e">${opt(KID[c.gender === 'أنثى' ? 'أنثى' : 'ذكر'], c.education_or_job)}</select>
         <label class="chk k-cw" ${c.gender === 'أنثى' ? 'hidden' : ''}><input type="checkbox" class="k-c" ${c.study_continuation ? 'checked' : ''}> تأييد استمرار الدراسة</label>
-        <label class="mini">تاريخ الإضافة<input type="date" class="k-a" value="${E(c.added_date)}"></label><button class="btn sm danger k-x" type="button"><i data-ic="x"></i></button><div class="kdocs"><div class="mini" data-kf></div><div class="mini" data-kb></div></div></div>`;
+        <label class="mini">تاريخ الإضافة<input type="date" class="k-a" value="${E(c.added_date)}"></label><label class="mini" style="grid-column:1/-1">رقم الهوية الوطنية<input class="k-id" dir="ltr" inputmode="numeric" maxlength="20" value="${E(c.national_id)}"></label><button class="btn sm danger k-x" type="button"><i data-ic="x"></i></button><div class="kdocs"><div class="mini" data-kf></div><div class="mini" data-kb></div></div></div>`;
       const fresh = [];   // ملفات رُفعت في هذه النافذة: تُحذف إن أُلغيت النافذة أو لم تُعتمد
       const DOCL = { photo: 'صورة الموظف', doc_appointment_order: 'أمر التعيين', doc_start_work_order: 'أمر المباشرة', doc_marriage_contract: 'عقد الزواج',
         doc_husband_id_front: 'هوية الزوج - الوجه الأمامي', doc_husband_id_back: 'هوية الزوج - الوجه الخلفي', doc_wife_id_front: 'هوية الزوجة - الوجه الأمامي', doc_wife_id_back: 'هوية الزوجة - الوجه الخلفي' };
@@ -112,11 +112,13 @@ R.views.employees = {
         <label class="full">الموقع الجغرافي<select id="f-loc">${opt(g.locations.map(l => [l.key, `${l.label} — ${N(l.amount)} د.ع`]), j.location_classification, true)}</select></label>
         <h4>البيانات الاجتماعية</h4>
         <label>رقم الهاتف<input id="f-phone" dir="ltr" placeholder="+9647xxxxxxxxx" value="${E(s.phone)}"></label>
+        <label>رقم الهوية الوطنية<input id="f-nid" dir="ltr" inputmode="numeric" maxlength="20" value="${E(s.national_id)}"></label>
         <label>الجنس *<select id="f-gen">${opt(['ذكر', 'أنثى'], gN, !gN)}</select></label>
         <label>الحالة الزوجية<select id="f-mar"></select></label>
         <label class="sp">تاريخ الحالة الزوجية<input id="f-md" type="date" value="${E(s.marital_date)}"></label>
         <label class="sp" id="l-nat">جنسية الزوجة<select id="f-nat">${opt(['عراقي', 'أجنبي'], s.spouse_nationality || 'عراقي')}</select></label>
         <label class="sp" id="l-occ">مهنة الزوجة<select id="f-occ"></select></label>
+        <label class="sp" id="l-sid">رقم الهوية الوطنية للزوجة<input id="f-sid" dir="ltr" inputmode="numeric" maxlength="20" value="${E(s.spouse_national_id)}"></label>
         <label class="chk sp full"><input type="checkbox" id="f-tma" ${s.spouse_takes_marriage_allowance ? 'checked' : ''}> <span id="l-tma"></span></label>
         <label class="full">مبدأ الضريبة *<select id="f-tax">${opt(g.taxPrinciples.map(p => [p.key, p.label]), s.tax_principle, jobId && !s.tax_principle)}</select></label>
         <h4 class="sp">الأولاد</h4><div class="full sp" id="f-kids">${(s.children || []).map(kidRow).join('')}</div>
@@ -142,8 +144,10 @@ R.views.employees = {
       $('#f-jo-add').onclick = () => odocRow($('#f-jo'), 'job_data'); $('#f-so-add').onclick = () => odocRow($('#f-so'), 'social');
       const odocs = w => [...$(w).querySelectorAll('.odoc')].map(r => ({ name: r.querySelector('.od-n').value.trim(), file: r.querySelector('.att-slot')._val || '' })).filter(d => d.name || d.file);
       // الأعزب/الباكر: تُخفى مستندات الزواج والزوج/ـة وتبقى هوية الموظف نفسه (الزوج للموظف، الزوجة للموظفة)
+      // الحالة غير المحددة أو الأعزب/الباكر: تُخفى بيانات الزوج/ـة والأولاد واستمارة الزوجية
+      const noSpouse = () => !mar.value || ['أعزب', 'باكر'].includes(mar.value);
       function docVis() {
-        const one = ['أعزب', 'باكر'].includes(mar.value), fem = (gen.value || 'ذكر') === 'أنثى', own = fem ? ['doc_wife_id_front', 'doc_wife_id_back'] : ['doc_husband_id_front', 'doc_husband_id_back'];
+        const one = noSpouse(), fem = (gen.value || 'ذكر') === 'أنثى', own = fem ? ['doc_wife_id_front', 'doc_wife_id_back'] : ['doc_husband_id_front', 'doc_husband_id_back'];
         Object.entries(slots).forEach(([k, b]) => { if (/^doc_(marriage|husband|wife)/.test(k)) b.hidden = one && !own.includes(k); });
         $('#f-sdh').textContent = one ? 'هوية الموظف' : 'مستندات الزواج والزوج/ـة';
       }
@@ -154,13 +158,13 @@ R.views.employees = {
         const ov = keep ? s.spouse_occupation : occ.value;
         occ.innerHTML = SPOUSE[gv].map(x => `<option ${x === ov ? 'selected' : ''}>${x}</option>`).join('');
         const sp = fem ? 'الزوج' : 'الزوجة';
-        $('#l-nat').firstChild.textContent = 'جنسية ' + sp; $('#l-occ').firstChild.textContent = 'مهنة ' + sp;
+        $('#l-nat').firstChild.textContent = 'جنسية ' + sp; $('#l-occ').firstChild.textContent = 'مهنة ' + sp; $('#l-sid').firstChild.textContent = 'رقم الهوية الوطنية ' + (fem ? 'للزوج' : 'للزوجة');
         $('#l-tma').textContent = fem ? 'الزوج يتقاضى مخصصات الزوجية من دائرته — لا تُصرف للموظفة' : 'الزوجة تتقاضى مخصصات الزوجية من دائرتها — لا تُصرف للموظف';
         single(); tma();
       }
       // خيار «يتقاضى المخصصات من دائرته» يُعطَّل إذا لم يكن الزوج/الزوجة موظفاً (ربة بيت، كاسب، عاجز عن العمل)
       function tma() { const c = $('#f-tma'), off = !['موظف', 'موظفة'].includes(occ.value); c.disabled = off; if (off) c.checked = false; $('#l-tma').parentNode.classList.toggle('off', off); }
-      function single() { const one = ['أعزب', 'باكر'].includes(mar.value); m.querySelectorAll('.sp').forEach(x => { x.hidden = one; }); if (typeof docVis === 'function') docVis(); }
+      function single() { const one = noSpouse(); m.querySelectorAll('.sp').forEach(x => { x.hidden = one; }); const fb = $('#f-mf'); if (fb) fb.hidden = one; if (typeof docVis === 'function') docVis(); }
       const suggest = () => { const t = $('#f-tax'); if (t.value === '' && gen.value && mar.value) t.value = taxFor(gen.value, mar.value, occ.value); };
       gen.onchange = () => { refreshSocial(false); if (jobId) setTimeout(suggest); };
       mar.onchange = () => { single(); if (jobId) suggest(); }; occ.onchange = () => { tma(); if (jobId) suggest(); };
@@ -177,6 +181,8 @@ R.views.employees = {
         const auto = () => { const i = $('#f-csal'), v = sug(); if (v && (!i.value || i.dataset.auto === '1')) { i.value = v; i.dataset.auto = '1'; } };
         $('#f-csal').oninput = e => { e.target.dataset.auto = ''; }; $('#f-ctype').onchange = auto; $('#f-edu').onchange = auto;
       }
+      const nid = x => String(x || '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0).replace(/\D/g, '');
+      m.addEventListener('input', e => { if (e.target.matches('#f-nid, #f-sid, .k-id')) e.target.value = nid(e.target.value); });
       const kids = $('#f-kids');
       kids.querySelectorAll('.kid').forEach((k, i) => { k._c = (s.children || [])[i] || {}; });
       const bindKids = () => kids.querySelectorAll('.kid').forEach(k => {
@@ -191,10 +197,10 @@ R.views.employees = {
         const job = { full_name: v('#f-name'), employee_no: v('#f-no'), iban: v('#f-iban'), salary_bank_id: v('#f-bank'), education_level: v('#f-edu'), job_title: v('#f-title'),
           job_grade: ctr ? (j.job_grade || '') : v('#f-grade'), job_stage: ctr ? (j.job_stage || '') : v('#f-stage'), position: v('#f-pos'), position_only: $('#f-po').checked, location_classification: v('#f-loc'),
           contract_type: v('#f-ctype'), contract_salary: v('#f-csal'), contract_no: v('#f-cno'), contract_start: v('#f-cs'), contract_end: v('#f-ce') };
-        const social = { phone: v('#f-phone'), gender: gen.value, marital_status: mar.value, marital_date: v('#f-md'), spouse_nationality: v('#f-nat'), spouse_occupation: occ.value,
+        const social = { phone: v('#f-phone'), national_id: nid(v('#f-nid')), spouse_national_id: nid(v('#f-sid')), gender: gen.value, marital_status: mar.value, marital_date: v('#f-md'), spouse_nationality: v('#f-nat'), spouse_occupation: occ.value,
           spouse_takes_marriage_allowance: $('#f-tma').checked, tax_principle: v('#f-tax'),
           children: [...kids.querySelectorAll('.kid')].map(k => { return { name: k.querySelector('.k-n').value, gender: k.querySelector('.k-g').value, birth_date: k.querySelector('.k-b').value,
-            added_date: k.querySelector('.k-a').value, education_or_job: k.querySelector('.k-e').value, study_continuation: k.querySelector('.k-c').checked, id_front: k._docs[0]._val || '', id_back: k._docs[1]._val || '' }; }) };
+            added_date: k.querySelector('.k-a').value, national_id: nid(k.querySelector('.k-id').value), education_or_job: k.querySelector('.k-e').value, study_continuation: k.querySelector('.k-c').checked, id_front: k._docs[0]._val || '', id_back: k._docs[1]._val || '' }; }) };
         const pick = (ks) => Object.fromEntries(ks.map(k => [k, slots[k]._val || (k === 'photo' ? null : '')]));
         const docs = { job: Object.assign(pick(['photo', 'doc_appointment_order', 'doc_start_work_order']), { other_docs: odocs('#f-jo') }),
           social: Object.assign(pick(['doc_marriage_contract', 'doc_husband_id_front', 'doc_husband_id_back', 'doc_wife_id_front', 'doc_wife_id_back']), { other_docs: odocs('#f-so') }) };

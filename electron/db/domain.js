@@ -58,11 +58,13 @@ const getRaw = (table, key) => S.get(ns(table), table === 'settings' ? nsKey('se
 // الأشهر السابقة للشهر النشط تُجمَّد، والشهر النشط وما بعده يتبعان بيانات الموظف الحالية.
 const PF_JOB = ['iban', 'salary_bank_id', 'education_level', 'job_title', 'job_grade', 'job_stage', 'location_classification', 'position', 'position_only', 'contract_type', 'contract_no', 'contract_salary', 'contract_start', 'contract_end'];
 const PF_SOC = ['gender', 'marital_status', 'marital_date', 'tax_principle', 'spouse_occupation', 'spouse_nationality', 'spouse_takes_marriage_allowance'];
+// رقم الهوية الوطنية: أرقام فقط (تُحوَّل الأرقام الهندية والفارسية)
+const nid = v => String(v == null ? '' : v).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0).replace(/\D/g, '');
 function buildPf(rec, jd, so, keepOwn) {
   const job = {}, soc = {};
   PF_JOB.forEach(k => { const v = (jd && jd[k] !== undefined && !(keepOwn && rec[k] !== undefined && rec[k] !== null && rec[k] !== '')) ? jd[k] : rec[k]; if (v !== undefined && v !== null) job[k] = v; });
   if (keepOwn) PF_JOB.forEach(k => { if (rec[k] !== undefined && rec[k] !== null && rec[k] !== '' && ['iban', 'education_level', 'job_title', 'job_grade', 'job_stage'].includes(k)) job[k] = rec[k]; });
-  if (so) { PF_SOC.forEach(k => { if (so[k] !== undefined) soc[k] = so[k]; }); soc.children = (so.children || []).map(c => ({ name: c.name, gender: c.gender, birth_date: c.birth_date, added_date: c.added_date, education_or_job: c.education_or_job, study_continuation: c.study_continuation })); }
+  if (so) { PF_SOC.forEach(k => { if (so[k] !== undefined) soc[k] = so[k]; }); soc.children = (so.children || []).map(c => ({ name: c.name, national_id: c.national_id, gender: c.gender, birth_date: c.birth_date, added_date: c.added_date, education_or_job: c.education_or_job, study_continuation: c.study_continuation })); }
   return { job, soc };
 }
 function withPf(v, jdBy, soBy, am) {
@@ -270,10 +272,10 @@ function saveEmployee({ jobId, socialId, job, social, docs: D }) {
     const stub = !exSoc ? socNow.find(s => s.employee_no === no) : null;
     const sr = exSoc ? { ...exSoc } : (stub ? { ...stub } : {});
     Object.assign(sr, { full_name: fullName, employee_no: no, gender: social.gender || '', marital_status: social.marital_status || '', marital_date: social.marital_date || '',
-      phone: String(social.phone || '').trim(), spouse_nationality: social.spouse_nationality || '', spouse_occupation: social.spouse_occupation || '',
+      phone: String(social.phone || '').trim(), national_id: nid(social.national_id), spouse_national_id: nid(social.spouse_national_id), spouse_nationality: social.spouse_nationality || '', spouse_occupation: social.spouse_occupation || '',
       spouse_takes_marriage_allowance: !!social.spouse_takes_marriage_allowance, tax_principle: social.tax_principle || '' });
     sr.children = (social.children || []).map(c => ({ name: String(c.name || '').trim(), gender: c.gender || 'ذكر', birth_date: c.birth_date || '', added_date: c.added_date || '',
-      education_or_job: String(c.education_or_job || '').trim(), study_continuation: !!c.study_continuation, id_front: attVal(c.id_front), id_back: attVal(c.id_back) })).filter(c => c.name);
+      national_id: nid(c.national_id), education_or_job: String(c.education_or_job || '').trim(), study_continuation: !!c.study_continuation, id_front: attVal(c.id_front), id_back: attVal(c.id_back) })).filter(c => c.name);
     ['doc_marriage_contract', 'doc_husband_id_front', 'doc_husband_id_back', 'doc_wife_id_front', 'doc_wife_id_back'].forEach(k => { sr[k] = exSoc ? (exSoc[k] || '') : ''; });
     sr.other_docs = docs(exSoc && exSoc.other_docs);
     if (D && D.social) { ['doc_marriage_contract', 'doc_husband_id_front', 'doc_husband_id_back', 'doc_wife_id_front', 'doc_wife_id_back'].forEach(k => { sr[k] = attVal(D.social[k]); });

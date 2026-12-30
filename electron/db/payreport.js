@@ -30,7 +30,7 @@ function env(optsJson) {
     sealInnerHtml: () => logo ? `<img src="${logo}" alt="logo" style="width:100%;height:100%;object-fit:contain">` : '',
     isContractMode: () => lib().st.program === 'contract', computeEmployeeCalc: E.computeEmployeeCalc, getEffectiveEntitlementValues: E.getEffectiveEntitlementValues,
     ENTITLEMENT_FIELDS: E.ENTITLEMENT_FIELDS, DEDUCTION_FIELDS: E.DEDUCTION_FIELDS, contractTypeOf: E.contractTypeOf, ctHiddenOf: E.ctHiddenOf,
-    contractTypesCache: (S.get('settings', 'contract_types') || {}).value || [], employeesCache: lib().getAll('employees'), activePayrollMonth: E.month,
+    contractTypesCache: (S.get('settings', 'contract_types') || {}).value || [], employeesCache: (() => { const nid = new Map(lib().getAll('employee_social').map(s => [s.employee_no, s.national_id || ''])); return lib().getAll('employees').map(e => Object.assign({}, e, { national_id: nid.get(e.employee_no) || '' })); })(), activePayrollMonth: E.month,
     rwbSigHtml: sigHtml, sigItems: () => sigItems('payroll_report'), orgName: org || null, region, optsJson,
     toast: m => { cap.toast = m; }, XLSXLite: { colLetter, downloadWorkbook: (name, sheet, rows, opts) => { cap.xlsx = { name, sheet, rows, opts }; } },
   };

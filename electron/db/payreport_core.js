@@ -31,7 +31,7 @@ module.exports = function make(G) {
     // أي حقل غير مذكور أعلاه يبقى في مكانه ضمن مجموعته حتى لا يضيع من المجاميع
     const rest = (all, used) => all.map(f => f.key).filter(k => !used.includes(k));
     return [
-      I('employee_no', t('employee_no'), 1.1), I('full_name', t('employee_full_name'), 2.4), I('job_title', t('job_title_field'), 1.7),
+      I('employee_no', t('employee_no'), 1.1), I('full_name', t('employee_full_name'), 2.4), I('national_id', 'رقم الهوية الوطنية', 1.5, true), I('job_title', t('job_title_field'), 1.7),
       I('job_grade', t('job_grade'), .9), I('job_stage', t('job_stage'), .9), I('education_level', t('education_level'), 1.2),
       ...[...ents, ...rest(ENTITLEMENT_FIELDS, ents)].map(ef).filter(Boolean),
       {key:'totalEntitlements', label:t('total_entitlements'), cat:'ent', num:true, total:true, w:1.1},
@@ -422,7 +422,7 @@ function exportPayrollXlsx(o0){
     if(sg.some(x => x.name)) sigRow(it => ({v: it.name || '', s: sSigN}), 20);
     sigRow(() => ({v:'', s: sSigLine}), 30, true);
   }
-  const W = {employee_no:12, full_name:28, job_title:20, education_level:14, job_grade:8, job_stage:8, iban:26, notes:24, totalEntitlements:14, totalDeductions:14, netSalary:15, __n:5};
+  const W = {employee_no:12, full_name:28, job_title:20, education_level:14, job_grade:8, job_stage:8, iban:26, national_id:17, notes:24, totalEntitlements:14, totalDeductions:14, netSalary:15, __n:5};
   const ws = Math.max(.6, Math.min(2, Number(st.widthScale) || 1));
   const colWidths = C.map((c, i) => ({index:i, width: Math.round((W[c.key] || 13) * ws * 10) / 10}));
   const nm = String(o.sheetName || t('payroll_financial')).replace(/[\\\/\?\*\[\]:]/g, ' ').slice(0, 31) || t('payroll_financial');
