@@ -154,7 +154,7 @@ R.views.employees = {
       const noSpouse = () => !mar.value || ['أعزب', 'باكر'].includes(mar.value);
       function docVis() {
         const one = noSpouse(), fem = (gen.value || 'ذكر') === 'أنثى', own = fem ? ['doc_wife_id_front', 'doc_wife_id_back'] : ['doc_husband_id_front', 'doc_husband_id_back'];
-        Object.entries(slots).forEach(([k, b]) => { if (/^doc_(marriage|husband|wife)/.test(k)) b.hidden = one && !own.includes(k); });
+        Object.entries(slots).forEach(([k, b]) => { if (/^doc_(marriage|husband|wife)/.test(k)) b.hidden = (one && !own.includes(k)) || (noMate() && /^doc_(husband|wife)/.test(k) && !own.includes(k)); });
         $('#f-sdh').textContent = one ? 'هوية الموظف' : 'مستندات الزواج والزوج/ـة';
       }
       function refreshSocial(keep) {
