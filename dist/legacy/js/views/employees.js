@@ -133,9 +133,9 @@ R.views.employees = {
         <h4 id="f-sdh">مستندات الزواج والزوج/ـة</h4>
         <div class="full att-grid" id="f-sdocs"><div data-s="doc_marriage_contract"></div><div data-s="doc_husband_id_front"></div><div data-s="doc_husband_id_back"></div><div data-s="doc_wife_id_front"></div><div data-s="doc_wife_id_back"></div></div>
         <div class="full"><span class="note" style="margin:0 0 4px;display:block">مستندات اجتماعية أخرى</span><div id="f-so"></div><button class="btn sm" type="button" id="f-so-add">+ إضافة مستند</button></div>
-      </div>`, { wide: true, foot: (jobId ? '<button class="btn" id="f-mf" type="button"><i data-ic="file-text"></i> استمارة الزوجية والأولاد</button><span class="lg-grow"></span>' : '') + '<button class="btn" data-x>إلغاء</button><button class="btn primary" id="f-save">حفظ</button>', onClose: () => fresh.forEach(rel => R.api('att.remove', { rel }).catch(() => 0)) });
+      </div>`, { wide: true, foot: (jobId ? '<button class="btn" id="f-fin" type="button"><i data-ic="file-spreadsheet"></i> البيانات المالية</button><button class="btn" id="f-mf" type="button"><i data-ic="file-text"></i> استمارة الزوجية والأولاد</button><span class="lg-grow"></span>' : '') + '<button class="btn" data-x>إلغاء</button><button class="btn primary" id="f-save">حفظ</button>', onClose: () => fresh.forEach(rel => R.api('att.remove', { rel }).catch(() => 0)) });
       const $ = s2 => R.$(s2, m), gen = $('#f-gen'), mar = $('#f-mar'), occ = $('#f-occ');
-      { const b = $('#f-mf'); if (b) b.onclick = () => R.mfList(j.employee_no); }
+      { const b = $('#f-mf'); if (b) b.onclick = () => R.mfList(j.employee_no); const f = $('#f-fin'); if (f) f.onclick = () => R.go('payroll_financial', { open: j.employee_no, missing: 'لا يوجد راتب لهذا الموظف في الشهر الحالي' }); }
       const slots = {};
       [['#f-jdocs', j, 'job_data'], ['#f-sdocs', s, 'social']].forEach(([w, rec, sub]) => $(w).querySelectorAll('[data-s]').forEach(b => {
         const k = b.dataset.s; slots[k] = R.attSlot(b, { label: DOCL[k], value: rec[k], sub: k === 'photo' ? 'photos' : sub, fresh, photo: k === 'photo', accept: k === 'photo' ? 'image/*' : 'image/*,.pdf' });
