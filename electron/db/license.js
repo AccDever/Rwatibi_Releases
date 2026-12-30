@@ -257,7 +257,9 @@ function invoiceUrl(inv) {
   const n = normNo(inv && inv.n), d = String((inv && inv.d) || '');
   if (!ACT_URL) return { error: 'not_configured' };
   if (!n || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return { error: 'bad_invoice' };
-  return { url: ACT_URL + '/a?' + new URLSearchParams({ n, d, m: machineGuid(), h: os.hostname() }).toString() };
+  // البيانات في الجزء بعد # (لا يصل للخادم وتحذفه الصفحة فور فتحها) ومشفّرة بـ XOR ثم base64url كي لا تُقرأ بالعين؛ إخفاء لا حماية
+  const raw = Buffer.from(JSON.stringify({ n, d, m: machineGuid(), h: os.hostname() }), 'utf8'), K = Buffer.from('rwb-moon');
+  return { url: ACT_URL + '/a#' + Buffer.from(raw.map((b, i) => b ^ K[i % K.length])).toString('base64url') };
 }
 async function activateOnline(inv) {
   const n = normNo(inv && inv.n), d = String((inv && inv.d) || '');

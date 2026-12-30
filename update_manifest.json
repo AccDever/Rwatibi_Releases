@@ -1,7 +1,7 @@
 {
- "version": "5.5.37",
- "notes": "التفعيل بالهاتف بلا إنترنت (مسح QR بكاميرا الجهاز)، التفعيل المباشر اختياري، وتقرير تفعيل للطباعة وPDF.",
- "generated_at": "2026-12-29T23:54:34.701Z",
+ "version": "5.5.38",
+ "notes": "رابط التفعيل بالهاتف مشفّر ولا تظهر بياناته في شريط عنوان المتصفح.",
+ "generated_at": "2026-12-30T00:07:35.342Z",
  "files": {
   "dist/assets/Activation-C_J3xtRf.js": {
    "sha256": "4c86ac47654691e5d42914917bb3816d10d5042ca6319e51ad0191dc7bacb584",
@@ -676,8 +676,8 @@
    "size": 6407
   },
   "electron/db/license.js": {
-   "sha256": "398450bd1b59e38c659ec7768d23b1bfc68bb40976cc71e232988c92408c9986",
-   "size": 18723
+   "sha256": "7cc8503ccf4c1eee231cb141ad9ed84a6455ba88c04e191d61ee923ac8fbce8e",
+   "size": 19066
   },
   "electron/db/marriage.js": {
    "sha256": "a8883aa79eea240f6547db0a2a76bb7a550834e2798d95b573fa68fb4de9e63f",
@@ -808,7 +808,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "8b33423cdf7dcc803b16aea73b788cfcd5bd3b68d8424531e041fc9476b3075d",
+   "sha256": "2445768d4684890e4ecf5a4c6209994881083d2cf68b7814e696d25e30164c1c",
    "size": 1171
   }
  }
