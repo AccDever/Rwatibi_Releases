@@ -1,9 +1,9 @@
 {
- "version": "5.5.66",
+ "version": "5.5.67",
  "notes": [
-  "تراجع عن حزمة app.asar الواحدة والعودة لتحديث الملفات المشفّرة منفصلة لتفادي تعطّل تنزيل ملف كبير على اتصال بطيء"
+  "إصلاح: فحص التحديث يرجع تلقائياً لرابط GitHub البديل عند رفض واجهة API (403) بدل إيقاف الفحص"
  ],
- "generated_at": "2026-12-30T17:52:09.853Z",
+ "generated_at": "2026-12-30T17:58:07.740Z",
  "files": {
   "dist/assets/Activation-DytJnt40.js": {
    "sha256": "5317649daf2e51d55c541cf371c51174db35e3a9aea21325ea9815bf6a9903f1",
@@ -794,8 +794,8 @@
    "size": 3717
   },
   "electron/updater.js": {
-   "sha256": "855cfba3c359a5db61d3084583f6e79c15b6bd81d910cb5ac302ad170cefc7df",
-   "size": 7824
+   "sha256": "41a3bcc52b9ea85ab8a9344ee75e1f81ed78e93ab1a1339efecef5d913dd877a",
+   "size": 8207
   },
   "shared/calc.js": {
    "sha256": "4e33ab7f199a4bfe2a060f04ea872cb1fc9db2ffa10d86e1b0fa153b8e9b0ada",
@@ -818,7 +818,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "125d56ff3eb15d8a2f363d314c8a011d9115756f28631768b57525d324b47b58",
+   "sha256": "e54075443f6508a8774f269319a276e8e62cb885bdd68f9b85e64172980c462c",
    "size": 1203
   }
  }
