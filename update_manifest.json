@@ -1,7 +1,7 @@
 {
- "version": "5.5.38",
- "notes": "رابط التفعيل بالهاتف مشفّر ولا تظهر بياناته في شريط عنوان المتصفح.",
- "generated_at": "2026-12-30T00:07:35.342Z",
+ "version": "5.5.39",
+ "notes": "نقل خادم التفعيل إلى rawatibi.com (رابط ورمز QR التفعيل يشيران إليه) مع بقاء الرموز القديمة صالحة",
+ "generated_at": "2026-12-30T00:58:51.076Z",
  "files": {
   "dist/assets/Activation-C_J3xtRf.js": {
    "sha256": "4c86ac47654691e5d42914917bb3816d10d5042ca6319e51ad0191dc7bacb584",
@@ -676,8 +676,8 @@
    "size": 6407
   },
   "electron/db/license.js": {
-   "sha256": "7cc8503ccf4c1eee231cb141ad9ed84a6455ba88c04e191d61ee923ac8fbce8e",
-   "size": 19066
+   "sha256": "59cdc067c81550a0adf7db6ba17b5ec70c0e2d1e992f61de5bbde04176de271b",
+   "size": 19288
   },
   "electron/db/marriage.js": {
    "sha256": "a8883aa79eea240f6547db0a2a76bb7a550834e2798d95b573fa68fb4de9e63f",
@@ -808,7 +808,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "2445768d4684890e4ecf5a4c6209994881083d2cf68b7814e696d25e30164c1c",
+   "sha256": "bef296c116096ffc8d0bfaf307ef869e25b4e20c13188cc224a9e05d34752959",
    "size": 1171
   }
  }

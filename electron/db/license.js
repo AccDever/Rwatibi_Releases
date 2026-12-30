@@ -7,7 +7,7 @@ const { execFile } = require('child_process');
 const S = require('./store');
 
 // عنوان خادم التفعيل (Cloudflare Worker). يُعبَّأ بعد نشر الخادم؛ وهو فارغ ما دام التفعيل بالوصل غير مفعّل.
-const ACT_URL = 'https://rawatibi-activation.anas-wej.workers.dev';
+const ACT_URL = 'https://rawatibi.com';
 const SECRET = 'payroll-sa-2026-anas-albakri-0e3f8a';
 const TERMS = { trial: 30, '1m': 31, '3m': 93, '6m': 186, '1y': 366, lifetime: null };
 const CLOCK_TOL = 600;
@@ -151,7 +151,8 @@ function verifyKey(keyStr) {
 }
 
 // ---------- تفعيل بوصل الشراء (توقيع Ed25519: المفتاح الخاص في خادم المكتب فقط) ----------
-const PUB3 = crypto.createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: 'CVsKX69cHt3R4FFAmjiWQxa0ZqnYWucPHYtf8EMrN1M' }, format: 'jwk' });
+// مفتاحان عامان: القديم (خادم Cloudflare) والجديد (خادم المكتب على الاستضافة)؛ يُقبل التوقيع من أي منهما
+const PUB3 = ['CVsKX69cHt3R4FFAmjiWQxa0ZqnYWucPHYtf8EMrN1M', 'LmWX6cliSX_rOie_sHyAZRZZAzqMaGMDcR_Ce3cBEJM'].map(x => crypto.createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x }, format: 'jwk' }));
 const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', TERM_IDX = ['1m', '3m', '6m', '1y', 'lifetime'], EPOCH = Date.UTC(2020, 0, 1) / 864e5;
 const digitsEn = s => String(s || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 const normNo = s => digitsEn(s).toUpperCase().replace(/[^A-Z0-9\u0621-\u064A-]/g, '').slice(0, 40);   // مطابق لخادم التفعيل
@@ -177,7 +178,7 @@ function verifyKey3(keyStr, inv) {
   if (!n || !d) return { error: 'missing_invoice' };
   const machine = machineGuid(), exp = ed === 0xFFFF ? 'L' : new Date((EPOCH + ed) * 864e5).toISOString().slice(0, 10);
   const msg = `PAYLK3|${n}|${d}|${machine}|${term}|${exp}`;
-  if (!crypto.verify(null, Buffer.from(msg, 'utf8'), PUB3, raw.subarray(3))) return { error: 'bad_signature3' };
+  if (!PUB3.some(k => crypto.verify(null, Buffer.from(msg, 'utf8'), k, raw.subarray(3)))) return { error: 'bad_signature3' };
   return { key: { v: 1, org: String((inv && inv.org) || '').trim().slice(0, 120) || 'وصل رقم ' + n, term, expires: exp === 'L' ? null : exp, machine, hw: hwHashes(), invoice: { n, d } } };
 }
 
