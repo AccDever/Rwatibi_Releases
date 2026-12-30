@@ -1,11 +1,13 @@
 {
- "version": "5.5.58",
- "notes": [],
- "generated_at": "2026-12-30T03:52:46.485Z",
+ "version": "5.5.59",
+ "notes": [
+  "اختبار اكتشاف التحديث من صيغة app.asar"
+ ],
+ "generated_at": "2026-12-30T10:40:38.739Z",
  "files": {
   "app.asar": {
-   "sha256": "31c015a1940e02a06d405bb63c1ae6086e5ef24bd508ff52cb81b8d794dcc1fe",
-   "size": 14663440
+   "sha256": "b2cdeb9e46deefbc54bb0e42198ae5353a57751cc740fe20f09cf04dc5f058aa",
+   "size": 14663472
   }
  }
 }
