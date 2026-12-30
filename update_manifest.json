@@ -1,7 +1,7 @@
 {
- "version": "5.5.56",
- "notes": "حماية ملفات البرنامج: تشفير الواجهة وكود المحرّك وفكّهما في الذاكرة فقط، وإغلاق أدوات المطوّر",
- "generated_at": "2026-12-30T03:32:20.954Z",
+ "version": "5.5.57",
+ "notes": "تهيئة لتحديث لاحق بملف واحد (app.asar) يخفي شجرة الملفات؛ لا تغيير ملموس في هذا الإصدار",
+ "generated_at": "2026-12-30T03:51:56.265Z",
  "files": {
   "dist/assets/Activation-DytJnt40.js": {
    "sha256": "5317649daf2e51d55c541cf371c51174db35e3a9aea21325ea9815bf6a9903f1",
@@ -616,8 +616,8 @@
    "size": 141
   },
   "electron/app.js": {
-   "sha256": "79763433f09f3e35c57c82e5d42c79328ad229365ee28d0ead2f326471ec66a5",
-   "size": 15796
+   "sha256": "38392ea226f57b75f7d597ccfcc382489cb78f34fb819ef09e57a6cb6b7eb1aa",
+   "size": 15862
   },
   "electron/db/api.js": {
    "sha256": "2a52dd21abb78909c87248505b997829e0134dd18524b8a2d20dc829b3a4b66e",
@@ -784,16 +784,16 @@
    "size": 14858
   },
   "electron/splash.js": {
-   "sha256": "d96e8b1265ac80c8352fc1bfef7f060de19d84039af4775ca9bbeaa5cf330d18",
-   "size": 8930
+   "sha256": "454cff01d1e2f948dbadb985a759a5c77e253b271a6bfde35dab4da2cc1fe57f",
+   "size": 9123
   },
   "electron/splashcfg.js": {
    "sha256": "ec5b819f913b996aac9f96c211176239d4e0a36219776817eb37c3f2490e55d2",
    "size": 3717
   },
   "electron/updater.js": {
-   "sha256": "19bac568f2d3c5c5b453ddbeedf150458700c0b659c76e9719439adfb6a7122d",
-   "size": 6396
+   "sha256": "4b52f78ece3991b1b284cb4c18ac7d0585e54b29e263e39e5868fa572414ce63",
+   "size": 6864
   },
   "shared/calc.js": {
    "sha256": "4e33ab7f199a4bfe2a060f04ea872cb1fc9db2ffa10d86e1b0fa153b8e9b0ada",
@@ -816,7 +816,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "deee69661cc833eb809e7fd0a6a882e4549c1baced95942845fb7a8f05da71fc",
+   "sha256": "8d3c0ffdb3bc38c7d3e28b4f6cadf49aa70fd3dbd6161be019f3f4df08d7c80e",
    "size": 1171
   }
  }
