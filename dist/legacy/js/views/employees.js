@@ -149,6 +149,8 @@ R.views.employees = {
       const odocs = w => [...$(w).querySelectorAll('.odoc')].map(r => ({ name: r.querySelector('.od-n').value.trim(), file: r.querySelector('.att-slot')._val || '' })).filter(d => d.name || d.file);
       // الأعزب/الباكر: تُخفى مستندات الزواج والزوج/ـة وتبقى هوية الموظف نفسه (الزوج للموظف، الزوجة للموظفة)
       // الحالة غير المحددة أو الأعزب/الباكر: تُخفى بيانات الزوج/ـة والأولاد واستمارة الزوجية
+      // مطلق/أرمل: تُخفى مهنة الشريك وهويته ومخصصات الزوجية، وتُصفَّر عند الحفظ فقط (لا تضيع إن بُدّل الاختيار قبل الحفظ)
+      const noMate = () => ['مطلق', 'مطلقة', 'أرمل', 'أرملة'].includes(mar.value);
       const noSpouse = () => !mar.value || ['أعزب', 'باكر'].includes(mar.value);
       function docVis() {
         const one = noSpouse(), fem = (gen.value || 'ذكر') === 'أنثى', own = fem ? ['doc_wife_id_front', 'doc_wife_id_back'] : ['doc_husband_id_front', 'doc_husband_id_back'];
@@ -168,7 +170,7 @@ R.views.employees = {
       }
       // خيار «يتقاضى المخصصات من دائرته» يُعطَّل إذا لم يكن الزوج/الزوجة موظفاً (ربة بيت، كاسب، عاجز عن العمل)
       function tma() { const c = $('#f-tma'), off = !['موظف', 'موظفة'].includes(occ.value); c.disabled = off; if (off) c.checked = false; $('#l-tma').parentNode.classList.toggle('off', off); }
-      function single() { const one = noSpouse(); m.querySelectorAll('.sp').forEach(x => { x.hidden = one; }); const fb = $('#f-mf'); if (fb) fb.hidden = one; if (typeof docVis === 'function') docVis(); }
+      function single() { const one = noSpouse(); m.querySelectorAll('.sp').forEach(x => { x.hidden = one; }); if (!one) [$('#l-occ'), $('#l-sid'), $('#l-tma').parentNode].forEach(x => { x.hidden = noMate(); }); const fb = $('#f-mf'); if (fb) fb.hidden = one; if (typeof docVis === 'function') docVis(); }
       const suggest = () => { const t = $('#f-tax'); if (t.value === '' && gen.value && mar.value) t.value = taxFor(gen.value, mar.value, occ.value); };
       gen.onchange = () => { refreshSocial(false); if (jobId) setTimeout(suggest); };
       mar.onchange = () => { single(); if (jobId) suggest(); }; occ.onchange = () => { tma(); if (jobId) suggest(); };
@@ -201,8 +203,8 @@ R.views.employees = {
         const job = { full_name: v('#f-name'), employee_no: v('#f-no'), iban: v('#f-iban'), salary_bank_id: v('#f-bank'), education_level: v('#f-edu'), job_title: v('#f-title'),
           job_grade: ctr ? (j.job_grade || '') : v('#f-grade'), job_stage: ctr ? (j.job_stage || '') : v('#f-stage'), position: v('#f-pos'), position_only: $('#f-po').checked, location_classification: v('#f-loc'),
           contract_type: v('#f-ctype'), contract_salary: v('#f-csal'), contract_no: v('#f-cno'), contract_start: v('#f-cs'), contract_end: v('#f-ce') };
-        const social = { phone: v('#f-phone'), national_id: nid(v('#f-nid')), spouse_national_id: nid(v('#f-sid')), gender: gen.value, marital_status: mar.value, marital_date: v('#f-md'), spouse_nationality: v('#f-nat'), spouse_occupation: occ.value,
-          spouse_takes_marriage_allowance: $('#f-tma').checked, tax_principle: v('#f-tax'),
+        const social = { phone: v('#f-phone'), national_id: nid(v('#f-nid')), spouse_national_id: noMate() ? '' : nid(v('#f-sid')), gender: gen.value, marital_status: mar.value, marital_date: v('#f-md'), spouse_nationality: v('#f-nat'), spouse_occupation: occ.value,
+          spouse_takes_marriage_allowance: noMate() ? false : $('#f-tma').checked, tax_principle: v('#f-tax'),
           children: [...kids.querySelectorAll('.kid')].map(k => { return { name: k.querySelector('.k-n').value, gender: k.querySelector('.k-g').value, birth_date: k.querySelector('.k-b').value,
             added_date: k.querySelector('.k-a').value, national_id: nid(k.querySelector('.k-id').value), education_or_job: k.querySelector('.k-e').value, study_continuation: k.querySelector('.k-c').checked, id_front: k._docs[0]._val || '', id_back: k._docs[1]._val || '' }; }) };
         const pick = (ks) => Object.fromEntries(ks.map(k => [k, slots[k]._val || (k === 'photo' ? null : '')]));

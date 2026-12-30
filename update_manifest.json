@@ -1,7 +1,7 @@
 {
- "version": "5.5.42",
- "notes": "5.5.42: ترتيب صف الولد في بيانات الموظف (حقول بعناوين في صفوف منتظمة)",
- "generated_at": "2026-12-30T02:21:09.768Z",
+ "version": "5.5.43",
+ "notes": "5.5.43: عند الحالة مطلق/أرمل تُخفى مهنة الزوج/ـة وهويته ومخصصات الزوجية",
+ "generated_at": "2026-12-30T02:25:33.728Z",
  "files": {
   "dist/assets/Activation-CmqiJ2ef.js": {
    "sha256": "017603df2daf13a35e359c1119e8228150be764b2996b9cf5ee3f42ec0cbedaa",
@@ -516,8 +516,8 @@
    "size": 4744
   },
   "dist/legacy/js/views/employees.js": {
-   "sha256": "43f793cfe595911dc1e0a79a64f4d488f51e063ff3add7c8f75166cf09e6b8d2",
-   "size": 45629
+   "sha256": "e9ae87c32bcf4f14705213c479c91499cb35db46b3bd404bec903f334b09cc5a",
+   "size": 46081
   },
   "dist/legacy/js/views/encoding.js": {
    "sha256": "fce609f55720a6615ba1b650b2c9bb8c3ebc9735d2b8b0daa9cf711a58700a82",
@@ -812,7 +812,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "6ba3e4bb98f91629fc0a08f543a81c1f33d4ae7da1ae367e3321326810dc7881",
+   "sha256": "a310d602bf3e21719f260b1ba5314c0afa0aabae270762af8a4f7629a2033644",
    "size": 1171
   }
  }
