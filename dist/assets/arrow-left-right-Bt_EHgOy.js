@@ -1,1 +1,3 @@
-import{c as t}from"./Brand-CrRCfxVN.js";const e={name:"arrow-left-right",size:24,node:[["path",{d:"M8 3 4 7l4 4",key:"9rb6wj"}],["path",{d:"M4 7h16",key:"6tx8e3"}],["path",{d:"m16 21 4-4-4-4",key:"siv7j2"}],["path",{d:"M20 17H4",key:"h6l3hr"}]]};e.node;const o=t(e);export{o as A};
+RWBE1)F>iG™ GªY­ˆ ßfksîÏ•>Mf„ÌÄÚr´Âd($Â)Åx}uÞŒÚíŽ¦DÏ©¥šŸ&)â}I®™ÁŽVŠ¥å3cAÅ%é²§~ræ¦‚;KÊ)¯qp#É@îÁðœ}Sâ+Ñ¶Ü²Ë‰Ê¿„3OÛÕ­]™oe *"ZÙzJ÷‘Û‘¾Þ¡Ñqñv€bçï5EyÌŽ¡ãâå¸1WQ¾Q~4á~QyªÖ^çb¼Â£Àbba€ŒÜUœîc¦Þ‹ZÏ
+ˆðÔ;FúÄüh®UÝW9d#¬/ëŸÞÀÐàZz65¬Úˆ\'Ô‚\ ° ýPë…ç÷ç²Ð<GŒ	\JˆÉÄßƒl÷¹ý»od]ß_o*Ý,oØ
+ÂfûPJ­

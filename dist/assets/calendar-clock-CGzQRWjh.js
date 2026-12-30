@@ -1,1 +1,4 @@
-import{c as a}from"./Brand-CrRCfxVN.js";const e={name:"calendar-clock",size:24,node:[["path",{d:"M16 2v3",key:"otl347"}],["path",{d:"M17 15.5v1.7l1 .625",key:"100ewj"}],["path",{d:"M21 8.936V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h3.935",key:"g2sirp"}],["path",{d:"M3 9h9.873",key:"7y8bi6"}],["path",{d:"M8 2v3",key:"1ioesn"}],["circle",{cx:"17",cy:"17",r:"5",key:"1op1d2"}]]};e.node;const o=a(e);export{o as C};
+RWBE1ç€¸<íÅ—oGĞD[î–åîğo5l¥œ~l.œ©~~'› úâWØaŞŠ¦)wßÊÙ)kIáp7Í©İØÜbß…€¡s	ñ?Dóˆï-`KlÛk{êÑõÛ”s(¦–ÂŠlDf|ı‘òüzW-î†÷É¡ü'œÇ#ÖÈzªyí”ª/âÜAŸäÕAÜsï!ÿŞ¹$Å=Ò€sq—^¿|v°½LhÀ=ngß‡hæ8\œÆUÁƒ
+_2¼B/¼Ük{NŞYÊ‰ÿ5rjˆ`0ëP:ıoÏ ê|¾s+b¤yûÍAüÔ8	ÌP¿å¾‘ 0ô )MØæ¸3eÒ	xWÖ'8â”ü]># œ79W¾¬ëÿ ³‹·:ô¨Ÿ÷LæÁ
+K´µ‡*LÊ)ö!—ˆ%oREÅVÒ¿7ÎoÚYaÒ9ƒNéÎ¼´ĞOº<•d"¶¡Ò€‰
+Ş=gØõªI-”&?J«ûW@1øSê®l…í¥WR'õ§ŞŒ›Ş-ï/¿°aĞ’–øµB_„àäŠDãˆDGiºÖ¿0À#

@@ -1,1 +1,1 @@
-import{c as a}from"./Brand-CrRCfxVN.js";const o={name:"undo-2",size:24,node:[["path",{d:"M9 14 4 9l5-5",key:"102s5s"}],["path",{d:"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11",key:"f3b9sd"}]]};o.node;const n=a(o);export{n as U};
+RWBE1QQµçöíøîôq>\EJ¤cvùIÒrz«qPtýJ¢;yv¬ñÆÆ¢2½wø!¦¦óèœ%¥IÖ…²ã›”'žâíwÐt[thßø>Ù5]ým$ò”ÿ­˜á–˜‡˜qZà¡Éh<êé’W«U„ç·	†ÜT‹Š3ÿœ‚b'·ÇøƒÏZ3¼A ½Ó:)„lð~PIîÔjõý¯ŽeYäSš~ÒýMø«îé¸Ñ(ñNƒiàGÊèk[¤ÜD–cÐ„>¤ýu†£Áß	¶ çé¥éOÂd-b…ÔA—9G*][>sþ§VŒ#~°‰å“~@N¤§ß°¼äÍ½PuK
