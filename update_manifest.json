@@ -1,7 +1,7 @@
 {
- "version": "5.5.44",
- "notes": "5.5.44: عند مطلق/أرمل تُخفى مهنة الشريك وهويته (الرقم ووجها الهوية) ومخصصات الزوجية",
- "generated_at": "2026-12-30T02:26:01.059Z",
+ "version": "5.5.45",
+ "notes": "5.5.45: مطابقة مصرف التوطين بأول 6 أحرف من BIC (RAFBIQB1098 = RAFBIQBA) لأن حرفي الموقع يختلفان بين الملفات",
+ "generated_at": "2026-12-30T02:38:05.522Z",
  "files": {
   "dist/assets/Activation-CmqiJ2ef.js": {
    "sha256": "017603df2daf13a35e359c1119e8228150be764b2996b9cf5ee3f42ec0cbedaa",
@@ -672,8 +672,8 @@
    "size": 10711
   },
   "electron/db/imports.js": {
-   "sha256": "660117c95ea90cd733310857fc9c12424796727562dcf6ed96c5b4844e55577b",
-   "size": 9445
+   "sha256": "80202b20673c947924cb50f329a4cd62ef653e209e4d17c1c85593111ce1cbf3",
+   "size": 9683
   },
   "electron/db/iq_banks.js": {
    "sha256": "b4e7547de2a357618726f65f696919ff0a14692889628c7c427d12b8bba8c346",
@@ -812,7 +812,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "fdd746df1d7e962c3d1b03dfd3115776fd4184c0c7eae67b1ce66cd1947ccbdb",
+   "sha256": "293c56b73bcab56cd51922816aec7003d124e51027ccb96f86c00f02db5eb70b",
    "size": 1171
   }
  }

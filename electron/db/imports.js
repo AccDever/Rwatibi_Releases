@@ -2,7 +2,9 @@
 const Dm = require('./domain');
 let L;
 const lib = () => (L = L || Dm.lib());
-const IQB = require('./iq_banks');
+// رمز المصرف = أول 6 أحرف (4 للمصرف + IQ للدولة)؛ الحرفان 7-8 رمز الموقع ويختلفان بين الملفات (RAFBIQBA / RAFBIQB1)، وآخر 3 رقم الفرع
+const IQB = Object.fromEntries(Object.entries(require('./iq_banks')).map(([k, v]) => [k.slice(0, 6), v]));
+const K = bic => String(bic).toUpperCase().slice(0, 6);
 const BIC_RE = /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/;
 
 // توحيد الاسم والرقم الوظيفي للمقارنة فقط (الاسم الأصلي لا يتغير)
@@ -43,7 +45,7 @@ function parseDelimited(text) {
 const domAccs = () => lib().getAll('bank_accounts').filter(a => a.is_domiciliation && a.receiver_bic);
 // حساب التوطين المطابق: نفس أول 8 أحرف؛ عند التعدد يُفضَّل BIC كاملاً مطابقاً ثم رقم الفرع ثم الأقدم
 function pickAcc(accs, bic) {
-  const s = accs.filter(a => String(a.receiver_bic).toUpperCase().slice(0, 8) === bic.slice(0, 8)); if (!s.length) return null;
+  const s = accs.filter(a => K(a.receiver_bic) === K(bic)); if (!s.length) return null;
   return s.find(a => String(a.receiver_bic).toUpperCase() === bic) || s.find(a => bic.length > 8 && String(a.branch_no || '') === bic.slice(8)) || s.sort((a, b) => a.id - b.id)[0];
 }
 const canImport = () => lib().can('payroll', 'add');
@@ -60,8 +62,8 @@ function ibanPreview({ text }) {
   const jobs = lib().getAll('employee_job_data'), accs = domAccs();
   const bankName = id => { const a = accs.find(x => x.id === Number(id)); return a ? a.bank_name : ''; };
   const byNo = new Map(jobs.map(j => [rcNoKey(j.employee_no), j]));
-  // مصرف التوطين: يُطابَق بأول 8 أحرف من BIC (الأحرف الثلاثة الأخيرة رقم الفرع)
-  const bankOf = (r, jd) => { const bic = cBic >= 0 ? ibanRaw(r[cBic] || '') : ''; if (!BIC_RE.test(bic)) return {}; const a = pickAcc(accs, bic); return { bic, bkey: bic.slice(0, 8), toName: a ? a.bank_name : (IQB[bic.slice(0, 8)] || bic.slice(0, 8) + ' (مصرف جديد)'), isNew: !a, moved: !a || Number(jd.salary_bank_id) !== a.id, fromName: bankName(jd.salary_bank_id) }; };
+  // مصرف التوطين: يُطابَق بأول 6 أحرف من BIC؛ عند التعدد يُفضَّل المطابق كاملاً
+  const bankOf = (r, jd) => { const bic = cBic >= 0 ? ibanRaw(r[cBic] || '') : ''; if (!BIC_RE.test(bic)) return {}; const a = pickAcc(accs, bic); return { bic, bkey: K(bic), toName: a ? a.bank_name : (IQB[K(bic)] || K(bic) + ' (مصرف جديد)'), isNew: !a, moved: !a || Number(jd.salary_bank_id) !== a.id, fromName: bankName(jd.salary_bank_id) }; };
   const ok = [], badName = [], none = [], badIban = [], review = [];
   rows.slice(1).forEach(r => {
     const name = r[cName] || '', ib = ibanRaw(r[cIban] || ''); if (!name && !ib) return;
@@ -92,9 +94,9 @@ function ibanApply({ items }) {
   let created = 0, moved = 0;
   // مصرف التوطين غير الموجود يُنشأ مرة واحدة (باسم من القائمة المعروفة أو برمزه) ثم يُنقل إليه الموظفون
   const accFor = bic => {
-    const a = pickAcc(accs, bic) || made.get(bic.slice(0, 8)); if (a) return a;
-    const n = { bank_name: IQB[bic.slice(0, 8)] || bic.slice(0, 8) + ' (مصرف جديد)', branch_name: '', branch_no: bic.slice(8), customer_name: '', account_name: 'حساب التوطين', account_no: '', details_of_charges: 'SLEV', receiver_bic: bic, is_domiciliation: true };
-    put('bank_accounts', n); log('create', 'bank_accounts', n.id, `إنشاء تلقائي من ملف التشفير: ${n.bank_name}`); made.set(bic.slice(0, 8), n); created++; return n;
+    const a = pickAcc(accs, bic) || made.get(K(bic)); if (a) return a;
+    const n = { bank_name: IQB[K(bic)] || K(bic) + ' (مصرف جديد)', branch_name: '', branch_no: bic.slice(8), customer_name: '', account_name: 'حساب التوطين', account_no: '', details_of_charges: 'SLEV', receiver_bic: bic, is_domiciliation: true };
+    put('bank_accounts', n); log('create', 'bank_accounts', n.id, `إنشاء تلقائي من ملف التشفير: ${n.bank_name}`); made.set(K(bic), n); created++; return n;
   };
   return require('./store').tx(() => {
     const upd = [...m.entries()].map(([no, v]) => {
