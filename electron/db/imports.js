@@ -82,7 +82,9 @@ function ibanPreview({ text }) {
     if (!ibOk) { badIban.push({ no, name }); return; }
     const bk = bankOf(r, jd); ok.push({ no: String(jd.employee_no).trim(), name: jd.full_name, iban: ib, ...bk, ibanChanged: (jd.iban || '') !== ib, changed: (jd.iban || '') !== ib || !!bk.moved });
   });
-  return { ok, badName, none, badIban, review };
+  const all = [...ok, ...review];
+  // v: نسخة منطق التوطين (لتنبيه الواجهة إن كانت العملية الرئيسية قديمة)؛ bicCol: اسم العمود الذي قُرئ منه BIC
+  return { ok, badName, none, badIban, review, v: 2, bicCol: cBic >= 0 ? rows[0][cBic] : null, bicOk: all.filter(x => x.bic).length };
 }
 
 // التطبيق: المطابقات المؤكدة + ما اختاره المستخدم من المطابقات التقريبية (آخر قيمة لكل موظف)
