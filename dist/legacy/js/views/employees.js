@@ -56,7 +56,7 @@ R.views.employees = {
       const ib = R.$('#e-iban', el); if (ib) ib.onclick = () => window.dispatchEvent(new CustomEvent('rwb:import', { detail: 'iban' }));
       el.querySelectorAll('tr[data-m]').forEach(b => b.oncontextmenu = e => {
         e.preventDefault(); const r = data.rows.find(x => x.id === +b.dataset.m);
-        R.menu(e, [data.canEdit && ['تعديل البيانات', () => editor(r.id)], data.canEdit && !ctr && ['علاوة أو ترفيع', () => promo([r.id])], ['سجل الراتب', () => history(r.id)], ['استمارة الزوجية والأولاد', () => R.mfList(r.no)], ['الاستمارة التقاعدية', () => window.__rwbGo && window.__rwbGo('retire_form', { no: r.no, from: 'employee_data' })],
+        R.menu(e, [data.canEdit && ['تعديل البيانات', () => editor(r.id)], ['تعديل بيانات الراتب', () => R.go('payroll_financial', { open: r.no, missing: 'لا يوجد راتب لهذا الموظف في الشهر الحالي' })], data.canEdit && !ctr && ['علاوة أو ترفيع', () => promo([r.id])], ['سجل الراتب', () => history(r.id)], ['استمارة الزوجية والأولاد', () => R.mfList(r.no)], ['الاستمارة التقاعدية', () => window.__rwbGo && window.__rwbGo('retire_form', { no: r.no, from: 'employee_data' })],
           data.canEdit && [ctr ? 'إنهاء التعاقد' : 'إحالة للتقاعد', () => window.dispatchEvent(new CustomEvent('rwb:retire', { detail: { jobId: r.id, done: load } }))],
           data.canDelete && ['حذف', async () => { if (!await R.confirm(`هل تريد حذف «${r.name}»؟ ستُحذف بياناته الوظيفية والاجتماعية معاً.`)) return; if (await R.try(() => R.api('emp.delete', { jobId: r.id }), 'تم الحذف')) load(); }, 'bad']]);
       });
