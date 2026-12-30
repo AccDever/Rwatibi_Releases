@@ -87,10 +87,14 @@ R.views.employees = {
       const gN = /^(أنثى|انثى|أنثي|انثي|female|f)$/i.test(String(s.gender || '').trim()) ? 'أنثى' : /^(ذكر|male|m)$/i.test(String(s.gender || '').trim()) ? 'ذكر' : (s.gender || (jobId ? '' : 'ذكر'));
       const grades = g.grades.concat(j.job_grade && !g.grades.includes(String(j.job_grade)) ? [String(j.job_grade)] : []);
       const titles = g.officialTitles.concat(g.customTitles);
-      const kidRow = c => `<div class="kid"><input class="k-n" placeholder="الاسم" value="${E(c.name)}"><select class="k-g">${opt(['ذكر', 'أنثى'], c.gender || 'ذكر')}</select>
-        <input type="date" class="k-b" value="${E(c.birth_date)}" title="تاريخ الميلاد"><select class="k-e">${opt(KID[c.gender === 'أنثى' ? 'أنثى' : 'ذكر'], c.education_or_job)}</select>
-        <label class="chk k-cw" ${c.gender === 'أنثى' ? 'hidden' : ''}><input type="checkbox" class="k-c" ${c.study_continuation ? 'checked' : ''}> تأييد استمرار الدراسة</label>
-        <label class="mini">تاريخ الإضافة<input type="date" class="k-a" value="${E(c.added_date)}"></label><label class="mini" style="grid-column:1/-1">رقم الهوية الوطنية<input class="k-id" dir="ltr" inputmode="numeric" maxlength="20" value="${E(c.national_id)}"></label><button class="btn sm danger k-x" type="button"><i data-ic="x"></i></button><div class="kdocs"><div class="mini" data-kf></div><div class="mini" data-kb></div></div></div>`;
+      const kidRow = c => `<div class="kid"><label class="kf k-s3">الاسم<input class="k-n" placeholder="اسم الولد" value="${E(c.name)}"></label>
+        <label class="kf k-s1">الجنس<select class="k-g">${opt(['ذكر', 'أنثى'], c.gender || 'ذكر')}</select></label>
+        <label class="kf k-s2">تاريخ الميلاد<input type="date" class="k-b" value="${E(c.birth_date)}" title="تاريخ الميلاد"></label>
+        <label class="kf k-s2">الحالة الدراسية / الوظيفية<select class="k-e">${opt(KID[c.gender === 'أنثى' ? 'أنثى' : 'ذكر'], c.education_or_job)}</select></label>
+        <label class="kf k-s2">رقم الهوية الوطنية<input class="k-id" dir="ltr" inputmode="numeric" maxlength="20" value="${E(c.national_id)}"></label>
+        <label class="kf k-s2">تاريخ الإضافة<input type="date" class="k-a" value="${E(c.added_date)}"></label>
+        <label class="chk k-cw k-s4" ${c.gender === 'أنثى' ? 'hidden' : ''}><input type="checkbox" class="k-c" ${c.study_continuation ? 'checked' : ''}> تأييد استمرار الدراسة</label>
+        <button class="btn sm danger k-x k-s2" type="button"><i data-ic="x"></i> حذف الولد</button><div class="kdocs"><div class="mini" data-kf></div><div class="mini" data-kb></div></div></div>`;
       const fresh = [];   // ملفات رُفعت في هذه النافذة: تُحذف إن أُلغيت النافذة أو لم تُعتمد
       const DOCL = { photo: 'صورة الموظف', doc_appointment_order: 'أمر التعيين', doc_start_work_order: 'أمر المباشرة', doc_marriage_contract: 'عقد الزواج',
         doc_husband_id_front: 'هوية الزوج - الوجه الأمامي', doc_husband_id_back: 'هوية الزوج - الوجه الخلفي', doc_wife_id_front: 'هوية الزوجة - الوجه الأمامي', doc_wife_id_back: 'هوية الزوجة - الوجه الخلفي' };

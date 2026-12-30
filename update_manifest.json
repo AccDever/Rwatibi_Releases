@@ -1,7 +1,7 @@
 {
- "version": "5.5.41",
- "notes": "5.5.41: استيراد ملف التشفير يطابق مصرف التوطين من Receiver BIC (أول 8 أحرف) ويوطّن الموظفين، وينشئ المصرف الناقص تلقائياً، مع معاينة قبل الحفظ وحفظ رقم الفرع",
- "generated_at": "2026-12-30T02:18:36.985Z",
+ "version": "5.5.42",
+ "notes": "5.5.42: ترتيب صف الولد في بيانات الموظف (حقول بعناوين في صفوف منتظمة)",
+ "generated_at": "2026-12-30T02:21:09.768Z",
  "files": {
   "dist/assets/Activation-CmqiJ2ef.js": {
    "sha256": "017603df2daf13a35e359c1119e8228150be764b2996b9cf5ee3f42ec0cbedaa",
@@ -440,8 +440,8 @@
    "size": 554
   },
   "dist/legacy/css/app.css": {
-   "sha256": "f300f6b4d8830aa7d0112bba6e81586b262bda51d7266a913514a9d70fc7db1d",
-   "size": 33581
+   "sha256": "042011fe5d8d5e87b50a0ce6751d08ef5636f9f3c0079a12edde7ce8677a6c56",
+   "size": 33944
   },
   "dist/legacy/css/print.css": {
    "sha256": "d761f2f336d38635c10d8f5939d92763e5dca866000c576184ef1cb799cd4975",
@@ -516,8 +516,8 @@
    "size": 4744
   },
   "dist/legacy/js/views/employees.js": {
-   "sha256": "c27496aa627d145ed7f6553c2a8a2ffafd753b51d5c16431094c11a1836491d7",
-   "size": 45360
+   "sha256": "43f793cfe595911dc1e0a79a64f4d488f51e063ff3add7c8f75166cf09e6b8d2",
+   "size": 45629
   },
   "dist/legacy/js/views/encoding.js": {
    "sha256": "fce609f55720a6615ba1b650b2c9bb8c3ebc9735d2b8b0daa9cf711a58700a82",
@@ -812,7 +812,7 @@
    "size": 50133
   },
   "package.json": {
-   "sha256": "a8ec869c50637af4458543746d10c119dfe84a7e081706507773292369c4873e",
+   "sha256": "6ba3e4bb98f91629fc0a08f543a81c1f33d4ae7da1ae367e3321326810dc7881",
    "size": 1171
   }
  }
